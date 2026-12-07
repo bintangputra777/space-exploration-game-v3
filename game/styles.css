@@ -1,0 +1,93 @@
+/* styles.css — STARWARD interface: bright, chunky, readable at thumbnail size. */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #050914; color: #eaf4ff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#app { max-width: 1680px; margin: 0 auto; padding: 10px 14px 6px; }
+
+#topbar { display: flex; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
+#logo { font-size: 34px; font-weight: 900; letter-spacing: 3px; color: #ffffff; }
+#logo::first-letter { color: #ffd166; }
+#tagline { font-size: 15px; color: #bfe9ff; margin-top: 2px; }
+#tagline b { color: #ffd166; }
+#stats { display: flex; gap: 22px; margin-left: auto; flex-wrap: wrap; }
+.stat { min-width: 92px; }
+.stat-label { display: block; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; color: #8fd8ff; }
+.stat-value { display: block; font-size: 27px; font-weight: 900; color: #ffffff; line-height: 1.15; }
+.bar { height: 8px; background: #12304d; border-radius: 5px; overflow: hidden; margin-top: 3px; width: 92px; }
+.bar > div { height: 100%; width: 100%; background: #37e0c8; transition: width 0.2s; }
+#hull-fill { background: #5ee08a; }
+#top-actions button { margin-left: 8px; }
+
+button {
+  background: #0d2440; color: #eaf4ff; border: 2px solid #2b6ea6; border-radius: 10px;
+  padding: 9px 16px; font-size: 15px; font-weight: 800; cursor: pointer;
+}
+button:hover { background: #14365e; }
+button.ready { background: #0f5c46; border-color: #37e0c8; color: #eafff8; box-shadow: 0 0 14px rgba(55,224,200,0.45); }
+button:disabled { opacity: 0.45; cursor: default; }
+
+#stage { position: relative; margin-top: 8px; }
+#game { width: 100%; height: auto; display: block; border: 2px solid #1d4d73; border-radius: 14px; background: #050914; touch-action: none; }
+
+#objective-bar {
+  position: absolute; left: 14px; top: 12px; max-width: 62%;
+  background: rgba(5,12,26,0.9); border: 2px solid #ffd166; border-radius: 10px; padding: 8px 14px;
+}
+#objective { display: block; font-size: 17px; font-weight: 900; color: #ffe9b0; }
+#message { display: block; font-size: 14px; color: #bfe9ff; margin-top: 2px; }
+
+#log-panel {
+  position: absolute; right: 14px; top: 12px; width: 330px;
+  background: rgba(5,12,26,0.9); border: 2px solid #2b6ea6; border-radius: 12px; padding: 10px 12px;
+}
+#log-head { font-size: 15px; font-weight: 900; letter-spacing: 1.5px; color: #8fd8ff; margin-bottom: 6px; }
+.log-entry { border-top: 1px solid #1d4d73; padding: 6px 0; }
+.log-entry:first-child { border-top: none; }
+.log-n { font-size: 11px; font-weight: 900; color: #37e0c8; letter-spacing: 1px; margin-right: 8px; }
+.log-title { font-size: 15px; font-weight: 800; color: #ffffff; }
+.log-entry p { margin: 2px 0 0; font-size: 13px; line-height: 1.35; color: #cfe8ff; }
+#controls-hint { margin-top: 8px; font-size: 12px; color: #8fb8d8; line-height: 1.4; }
+
+#discovery-card {
+  position: absolute; left: 14px; bottom: 76px; width: 430px; display: none;
+  background: rgba(6,16,34,0.96); border: 3px solid #37e0c8; border-radius: 14px; padding: 14px 16px;
+  box-shadow: 0 8px 34px rgba(0,0,0,0.55);
+}
+.card-kicker { font-size: 12px; font-weight: 900; letter-spacing: 2px; color: #37e0c8; }
+.card-title { font-size: 26px; font-weight: 900; color: #ffffff; margin: 3px 0 6px; }
+#discovery-card p { font-size: 15px; line-height: 1.45; color: #e6f4ff; margin: 0 0 10px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.chip { background: #0f5c46; color: #c9ffe9; border: 1.5px solid #37e0c8; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 800; }
+.site-btn { display: block; width: 100%; text-align: left; margin-top: 8px; background: #123a5e; }
+
+#medal-toast { position: absolute; left: 50%; top: 86px; transform: translateX(-50%); display: none; text-align: center; }
+.toast {
+  background: linear-gradient(180deg, #ffd166, #f0a832); color: #3a2403; font-size: 19px; font-weight: 900;
+  border-radius: 999px; padding: 10px 26px; margin-bottom: 8px; box-shadow: 0 6px 24px rgba(240,168,50,0.5);
+}
+
+#action-bar { position: absolute; left: 14px; bottom: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+#action-bar button { font-size: 16px; padding: 11px 18px; }
+
+.overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(3,8,20,0.72); border-radius: 14px; }
+.overlay-box { width: min(880px, 92%); max-height: 88%; overflow: auto; background: #081630; border: 3px solid #2b6ea6; border-radius: 16px; padding: 20px 24px; }
+.overlay-box h2 { margin: 0 0 12px; font-size: 24px; }
+#upgrade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.upgrade { border: 2px solid #1d4d73; border-radius: 12px; padding: 12px 14px; background: #0a1e3d; }
+.upgrade.owned { border-color: #37e0c8; }
+.up-name { font-size: 18px; font-weight: 900; }
+.upgrade p { font-size: 14px; color: #cfe8ff; line-height: 1.4; }
+
+.victory-box { text-align: center; border-color: #ffd166; }
+.victory-kicker { color: #ffd166; font-weight: 900; letter-spacing: 3px; font-size: 15px; }
+.victory-box h1 { font-size: 44px; margin: 6px 0 4px; }
+.victory-box p { font-size: 16px; color: #e6f4ff; }
+#victory-stats { display: flex; gap: 16px; justify-content: center; margin: 16px 0; flex-wrap: wrap; }
+.vstat { background: #0a1e3d; border: 2px solid #2b6ea6; border-radius: 12px; padding: 10px 18px; }
+.vstat b { display: block; font-size: 26px; }
+.vstat span { font-size: 12px; color: #8fd8ff; font-weight: 800; letter-spacing: 1px; }
+#victory-medals { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px; }
+.medal { border: 1.5px solid #2b6ea6; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 800; color: #8fb8d8; }
+.medal.earned { background: #ffd166; color: #3a2403; border-color: #ffd166; }
+#victory-log { text-align: left; }
+
+#footline { text-align: center; font-size: 13px; color: #8fb8d8; padding: 8px 0 4px; }

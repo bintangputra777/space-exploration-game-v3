@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STARWARD — Pilot 24 Worlds, Outrun the Void</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo">✦ STARWARD</div>
+      <div id="tagline">Pilot <b>24 worlds</b> across <b>4 star systems</b> — outrun the void, finish the atlas.</div>
+    </div>
+    <div id="stats">
+      <div class="stat"><span class="stat-label">⛽ FUEL</span><span class="stat-value" id="hud-fuel">20 / 20</span><div class="bar"><div id="fuel-fill"></div></div></div>
+      <div class="stat"><span class="stat-label">🛡 HULL</span><span class="stat-value" id="hud-hull">100%</span><div class="bar"><div id="hull-fill"></div></div></div>
+      <div class="stat"><span class="stat-label">🔬 RESEARCH</span><span class="stat-value" id="hud-research">0</span></div>
+      <div class="stat"><span class="stat-label">⬢ ALLOY</span><span class="stat-value" id="hud-alloy">0</span></div>
+      <div class="stat"><span class="stat-label">✦ ATLAS</span><span class="stat-value" id="hud-charted">0 / 24</span></div>
+      <div class="stat"><span class="stat-label" id="hud-system">VELA SHALLOWS</span><span class="stat-value" id="hud-day">DAY 1 / PAR 40</span></div>
+      <div class="stat"><span class="stat-label">MEDALS</span><span class="stat-value" id="hud-medals">★ 0 / 10</span></div>
+    </div>
+    <div id="top-actions">
+      <button id="btn-sound">🔊 Sound on</button>
+      <button id="btn-restart">↺ Restart</button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="game" width="1280" height="720" aria-label="STARWARD: hold to thrust, steer with the pointer, scan for hidden worlds, land in orbit rings"></canvas>
+
+    <div id="objective-bar">
+      <span id="objective">OBJECTIVE: Land on Vela Prime</span>
+      <span id="message"></span>
+    </div>
+
+    <aside id="log-panel">
+      <div id="log-head">📖 DISCOVERY LOG</div>
+      <div id="log-entries"></div>
+      <div id="controls-hint">Hold mouse / W — thrust &amp; steer · SPACE — scan · ENTER — land · J — jump · Click a world — set course</div>
+    </aside>
+
+    <div id="discovery-card"></div>
+    <div id="medal-toast"></div>
+
+    <nav id="action-bar">
+      <button id="btn-scan">◎ SCAN (Space)</button>
+      <button id="btn-land">⬢ LAND (enter an orbit ring)</button>
+      <button id="btn-jump">➤ JUMP GATE (fly to a gate)</button>
+      <button id="btn-upgrades">⚙ UPGRADES (U)</button>
+      <button id="btn-log">📖 FULL LOG</button>
+    </nav>
+
+    <div id="log-overlay" class="overlay">
+      <div class="overlay-box">
+        <h2>Discovery Log — the story so far</h2>
+        <div id="log-full"></div>
+      </div>
+    </div>
+
+    <div id="upgrade-overlay" class="overlay">
+      <div class="overlay-box">
+        <h2>Ship Upgrades — spend Research &amp; Alloy</h2>
+        <div id="upgrade-grid"></div>
+      </div>
+    </div>
+
+    <div id="victory" class="overlay">
+      <div class="overlay-box victory-box">
+        <div class="victory-kicker">✦ ATLAS COMPLETE ✦</div>
+        <h1>The Map Is Whole</h1>
+        <p>Twenty-four worlds charted, four hidden hearts found. Home Port lights the dock for you, Cartographer's Heir.</p>
+        <div id="victory-stats"></div>
+        <div id="victory-medals"></div>
+        <div id="victory-log"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="footline">STARWARD · Survey ship <i>Wayfarer II</i> · 4 star systems · 24 worlds · 4 hidden worlds · 48 sites · 8 upgrades · 10 medals · par 40 days</footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
